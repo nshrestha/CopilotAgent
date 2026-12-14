@@ -1,10 +1,30 @@
 main {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
-  place-items: center;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  color: #1f2937;
+  background: #fff;
+}
+
+main[data-theme='dark'] {
+  color: #f3f4f6;
+  background: #111827;
 }
 
 h1 {
   margin: 0;
   font-size: 2rem;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: 0.375rem;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
 }
