@@ -1,10 +1,37 @@
 main {
+  position: relative;
   display: grid;
   min-height: 100vh;
   place-items: center;
+  color: #1f2937;
+  background: #fff;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+main.dark {
+  color: #f9fafb;
+  background: #111827;
 }
 
 h1 {
   margin: 0;
   font-size: 2rem;
+}
+
+.theme-switcher {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.theme-switcher:focus-visible {
+  outline: 3px solid #3b82f6;
+  outline-offset: 3px;
 }
