@@ -1,9 +1,13 @@
 import { useEffect, useState, type MouseEvent } from 'react'
 import './App.css'
 
-type Route = '/' | '/about' | '/contact'
+import NotFound from './NotFound'
 
-const pages: Record<Route, { title: string; description: string }> = {
+
+type Route = '/' | '/about' | '/contact' | 'not-found'
+type PageRoute = Exclude<Route, 'not-found'>
+
+const pages: Record<PageRoute, { title: string; description: string }> = {
   '/': {
     title: 'Welcome home',
     description: 'Explore the Copilot Agent project.',
@@ -22,7 +26,7 @@ function getRoute(pathname: string): Route {
   if (pathname === '/about' || pathname === '/contact') {
     return pathname
   }
-  return '/'
+  return pathname === '/' ? '/' : 'not-found'
 }
 
 function App() {
@@ -42,15 +46,13 @@ function App() {
     setRoute(nextRoute)
   }
 
-  const page = pages[route]
-
   return (
     <div className="app" data-theme={theme}>
-      <header className="site-header">
+      <header className="site-header topbar">
         <a className="brand" href="/" onClick={(event) => navigate(event, '/')}>
           Copilot Agent
         </a>
-        <nav aria-label="Main navigation">
+        <nav className="navbar" aria-label="Main navigation">
           <a
             href="/"
             aria-current={route === '/' ? 'page' : undefined}
@@ -83,12 +85,16 @@ function App() {
           Switch to {theme === 'light' ? 'dark' : 'light'} theme
         </button>
       </header>
-      <main>
-        <section className="page-content" aria-labelledby="page-title">
-          <h1 id="page-title">{page.title}</h1>
-          <p>{page.description}</p>
-        </section>
-      </main>
+      {route === 'not-found' ? (
+        <NotFound />
+      ) : (
+        <main>
+          <section className="page-content" aria-labelledby="page-title">
+            <h1 id="page-title">{pages[route].title}</h1>
+            <p>{pages[route].description}</p>
+          </section>
+        </main>
+      )}
     </div>
   )
 }
