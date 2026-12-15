@@ -2,20 +2,19 @@ import { useState } from 'react'
 import './App.css'
 
 function App() {
-  const [isDark, setIsDark] = useState(false)
+  const [theme, setTheme] = useState<'light' | 'dark'>('light')
 
   return (
-    <main className={isDark ? 'dark' : 'light'}>
-      <button
-        className="theme-switcher"
-        type="button"
-        aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}
-        aria-pressed={isDark}
-        onClick={() => setIsDark((current) => !current)}
-      >
-        {isDark ? '☀️ Light mode' : '🌙 Dark mode'}
-      </button>
+    <main data-theme={theme}>
       <h1>Copilot Agent</h1>
+      <button
+        type="button"
+        aria-pressed={theme === 'dark'}
+        aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+        onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+      >
+        Switch to {theme === 'light' ? 'dark' : 'light'} theme
+      </button>
     </main>
   )
 }
