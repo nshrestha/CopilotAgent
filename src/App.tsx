@@ -3,6 +3,7 @@ import './App.css'
 
 import NotFound from './NotFound'
 
+
 type Route = '/' | '/about' | '/contact' | 'not-found'
 type PageRoute = Exclude<Route, 'not-found'>
 
